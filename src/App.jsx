@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 
 export default function App() {
+  console.log("Backend URL:", process.env.REACT_APP_API_URL); // ← ici
+
   const [url, setUrl] = useState("");
   const [clips, setClips] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -10,7 +12,7 @@ export default function App() {
     setLoading(true);
 
     try {
-      const response = await fetch("https://youtube-ai-backend-2.onrender.com/split", {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/split`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url }),
