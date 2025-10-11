@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 export default function App() {
-  console.log("Backend URL:", process.env.REACT_APP_API_URL); // ← ici
+  console.log("Backend URL:", process.env.REACT_APP_API_URL);
 
   const [url, setUrl] = useState("");
   const [clips, setClips] = useState([]);
@@ -12,7 +12,7 @@ export default function App() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/split`, {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/analyze`, { // <- changement ici
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url }),
