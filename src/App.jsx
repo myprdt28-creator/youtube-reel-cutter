@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 
 export default function App() {
+  // Affiche la variable d'environnement pour vérification
   console.log("Backend URL:", process.env.REACT_APP_API_URL);
 
   const [url, setUrl] = useState("");
@@ -12,16 +13,23 @@ export default function App() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/analyze`, { // <- changement ici
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/analyze`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url }),
       });
 
+      if (!response.ok) {
+        // Gestion des erreurs HTTP (400, 500...)
+        const errorText = await response.text();
+        console.error("Backend error:", errorText);
+        return alert(`Backend error: ${response.status}`);
+      }
+
       const data = await response.json();
       setClips(data.clips || []);
     } catch (err) {
-      console.error(err);
+      console.error("Fetch error:", err);
       alert("Error contacting the backend!");
     } finally {
       setLoading(false);
